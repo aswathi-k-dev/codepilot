@@ -18,15 +18,8 @@ class AssessmentListView(ListAPIView):
     authentication_classes = [authentication.TokenAuthentication]
     permission_classes = [permissions.IsAuthenticated]
 
-
     serializer_class = AssessmentSerializer
     queryset = Assessment.objects.all()
-
-
-    # def get(self,request):
-    #     instance = Assessment.objects.filter(created_by = request.user)
-    #     serializer_instance = AssessmentSerializer(instance,many = True)
-    #     return Response(data = serializer_instance.data)
 
 class AssessmentCreateView(CreateAPIView):
 
@@ -37,20 +30,6 @@ class AssessmentCreateView(CreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(created_by = self.request.user)
-
-
-    # def post(self, request):
-
-    #     form_data = request.data
-
-    #     serializer_instance = AssessmentSerializer(data=form_data)
-
-    #     if serializer_instance.is_valid():
-    #        serializer_instance.save(created_by = request.user)
-    #        return Response(data=serializer_instance.data)
-    #     else:
-
-    #         return Response(data=serializer_instance.errors)
 
 class AssessmentRetrieveUpdateDeleteView(RetrieveAPIView,UpdateAPIView,DestroyAPIView):
 

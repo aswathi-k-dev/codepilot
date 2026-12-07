@@ -12,8 +12,6 @@ from problem.serializers import QuestionSerializer
 
 class AssessmentSerializer(serializers.ModelSerializer):
 
-    greetings = serializers.SerializerMethodField(read_only = True)
-
     question_count = serializers.SerializerMethodField(read_only = True)
 
     total_marks = serializers.SerializerMethodField(read_only = True)
@@ -31,10 +29,6 @@ class AssessmentSerializer(serializers.ModelSerializer):
         if value < date.today():
             raise serializers.ValidationError("previous date is not allowed")
         return value
-
-    def get_greetings(self,obj):
-
-        return "good morning"
 
     def get_question_count(self,obj):
 

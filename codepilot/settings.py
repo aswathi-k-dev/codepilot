@@ -47,12 +47,15 @@ INSTALLED_APPS = [
     'exams',
     'problem',
     'evaluation',
+    'rest_framework_simplejwt',
+    'corsheaders',
     
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    "corsheaders.middleware.CorsMiddleware",
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -89,7 +92,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'code_pilot_db',        # The name of your database
         'USER': 'root',                # Your MySQL username
-        'PASSWORD': 'Password@123',    # Your MySQL password
+        'PASSWORD': os.getenv("PASSWORD"),    # Your MySQL password
         'HOST': 'localhost',            # Use '127.0.0.1' or the server's IP address
         'PORT': '3306',                 # Default MySQL port
         
@@ -151,3 +154,19 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL = "accounts.User"
+
+AUTHENTICATION_BACKENDS = ["django.contrib.auth.backends.ModelBackend",
+                           "accounts.backends.EmailBackend"
+                           ]
+
+CORS_ALLOW_ALL_ORIGINS = True
+
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+EMAIL_HOST_USER = 'aswathik655@gmail.com'
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")

@@ -15,12 +15,14 @@ from problem.models import Question
 
 from exams.models import Assessment
 
+from rest_framework_simplejwt.authentication import JWTAuthentication
+
 # Create your views here.
 
 class SubmissionStartView(APIView):
 
-    authentication_classes = [authentication.TokenAuthentication]
-    permission_classes = [IsStudentUser]
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [permissions.IsAuthenticated,IsStudentUser]
 
     def post(self,request,pk = None):
 
@@ -89,8 +91,7 @@ class SubmissionRetrieveView(APIView):
 
 
 class AnswerUpdateView(APIView):
-
-
+    
     authentication_classes = [authentication.TokenAuthentication]
 
     permission_classes = [permissions.IsAdminUser]
@@ -98,8 +99,6 @@ class AnswerUpdateView(APIView):
     # serializer_class = AnswerSerializer
     
     # queryset = Answer.objects.all()
-
-
 
     def patch(self,request,pk = None):
 
